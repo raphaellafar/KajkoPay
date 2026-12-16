@@ -15,13 +15,25 @@ Run `npm ci && npm run dev` with Node 22.22 or later. Open the local URL in two 
 This is a live Testnet client. The configured assets need active XLM → tUSD and tUSD → tPLN routes. For a fresh market, complete the one-time setup below first.
 
 1. In each tab choose **Try interactive demo**. Friendbot activates a new in-memory account. Review and sign the setup transaction in each tab, one at a time. If prices move, retry with a fresh quote.
-2. Setup creates two trustlines, buys 100 tUSD with test XLM, then spends part of those dollars to buy 100 tPLN. The demo rejects quotes above 500 XLM or 50 tUSD respectively. These are demo limits, not market prices.
+2. Setup creates two trustlines, buys 10 tUSD with test XLM, then spends part of those dollars to buy 10 tPLN. The demo rejects quotes above 50 XLM or 5 tUSD respectively. These are demo limits, not market prices.
 3. In the merchant tab, select **Receive**, enter 10, choose tPLN and show the payment QR. Keep this screen open. Copy the request for a same-device demo.
 4. In the customer tab, select **Send** and choose a QR photo or paste the URI and open it. Check the recipient, choose tUSD, get a quote, review the maximum cost and sign.
 5. The merchant checks the last 50 operations every five seconds for the matching destination, asset, amount and unique memo. Open the transaction link to verify settlement. Closing the request stops monitoring. It does not revoke the URI.
 6. Try **Liquidity** to add or withdraw liquidity in the shared tPLN/tUSD pool.
 
 Demo keys disappear on reload, exit or automatic lock (five minutes since key creation or last signature). Existing encrypted wallets are untouched. For persistent access, use **Create wallet** instead. Never use a real recovery phrase.
+
+### Verified on Stellar Testnet · 16 December 2026
+
+Two independent browser sessions completed this flow with the public issuer configuration. The payer imported a QR image, selected tUSD and signed. The merchant screen detected the matching payment.
+
+| Step | Evidence |
+| --- | --- |
+| Demo liquidity at 0.4 test XLM per tUSD | [SDEX offer](https://stellar.expert/explorer/testnet/tx/87d8ab5384a9b7b80adf867901cf2bfe18c1a66ff4897a267b6ffdcb876c0468) |
+| Account setup and funding | [Merchant](https://stellar.expert/explorer/testnet/tx/7fac1bf7ce86f02255a09676ec860c456bd6ad5728258501f3c6b53bc06d3068) · [Customer](https://stellar.expert/explorer/testnet/tx/7655db5c2acb2b79fe4e7a5b602005ffa200bcea12918d2cf023ee73ca2c7542) |
+| 2.5126664 tUSD → exactly 10 tPLN | [Strict Receive payment](https://stellar.expert/explorer/testnet/tx/a062a2f3ef7d9b05eb7cb4a98833516d943e3147328dc4ed35020842b98f0547) · [Horizon effects showing `liquidity_pool_trade`](https://horizon-testnet.stellar.org/transactions/a062a2f3ef7d9b05eb7cb4a98833516d943e3147328dc4ed35020842b98f0547/effects) |
+
+[Testnet transaction evidence and reset instructions (Polish)](docs/DEMO.md)
 
 ## What works
 
@@ -53,14 +65,14 @@ npm run build            # static files in dist/ — host anywhere (HTTPS)
 npm run bootstrap -- init                       # issuers + distributor via Friendbot, writes public/config.json
 npm run bootstrap -- mint --pln 100000 --usd 25000   # explicit issuance (never automatic)
 npm run bootstrap -- pool --pln 40000 --usd 10000    # example 4:1 seed liquidity, not a market price
-npm run bootstrap -- demo-pool --xlm 4000 --usd 10000  # seed XLM/tUSD once for demo onboarding
+npm run bootstrap -- demo-offer --usd 4000      # sell test dollars for 0.4 test XLM each on Stellar
 npm run bootstrap -- fund G... --pln 1000 --usd 250  # feed a tester (needs their trustlines)
 npm run bootstrap -- status
 ```
 
 `.amberpay-operator.json` is reused on upgrades if the new file is absent. New issuer/distributor secrets live only in `.kajkopay-operator.json` (git-ignored, mode 600) and are
 never printed or written to `public/config.json`. Issuer flags are left at 0 (no auth-required,
-no clawback, no freeze). After a Testnet reset run `init`, `mint`, `pool` and `demo-pool` again. Minting and depositing are additive. Check balances before repeating them.
+no clawback, no freeze). After a Testnet reset run `init`, `mint`, `pool` and `demo-offer` again. The offer is finite. Check its remaining amount before a demo. An XLM/tUSD pool is optional and is not required for this setup. Minting and depositing are additive. Check balances before repeating them.
 **Commit `public/config.json` after `init`** so the deployed app knows the issuer addresses.
 
 ```bash

@@ -5,7 +5,7 @@ Wszystkie aktywa są testowe. Adresy emitentów: `public/config.json`. Hashe poc
 
 ## Szybkie demo bez pomocy operatora podczas pokazu
 
-Wymagane są działające ścieżki XLM → tUSD i tUSD → tPLN. Po resecie sieci przygotuj obie pule według [README](../README.md#testnet-bootstrap-operator-local-only). Polecenie `npm run bootstrap -- demo-pool --xlm 4000 --usd 10000` dodaje płynność z konta dystrybutora. Nie uruchamiaj go ponownie bez sprawdzenia stanu puli.
+Wymagane są działające ścieżki XLM → tUSD i tUSD → tPLN. Po resecie sieci przygotuj pulę tPLN/tUSD oraz ofertę tUSD za XLM według [README](../README.md#testnet-bootstrap-operator-local-only). Polecenie `npm run bootstrap -- demo-offer --usd 4000` wystawia na SDEX 4000 tUSD po 0,4 testowego XLM za sztukę. Przed pokazem sprawdź, czy oferta nadal ma środki. Pula XLM/tUSD nie jest wymagana.
 
 1. Uruchom `npm ci && npm run dev`. Otwórz adres lokalny w dwóch kartach. W każdej kolejno wybierz **Wypróbuj demo**, sprawdź warunki wymiany i podpisz transakcję. Demo kończy się po przeładowaniu, wyjściu lub automatycznej blokadzie.
 2. W pierwszej karcie wybierz **Odbierz**, wpisz 10 tPLN i pokaż kod QR. Skopiuj żądanie. Pozostaw ekran otwarty.

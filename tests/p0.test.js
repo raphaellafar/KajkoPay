@@ -41,14 +41,14 @@ test('demo uses an ephemeral wallet and binds the transaction to quote expiry', 
   const pk = await wallet.startDemo();
   const network = {
     isVerified: () => true, getAccount: async () => new Account(pk, '5'), getFeeStats: async () => ({}),
-    getPathsReceive: async () => [{ source_amount: '25', destination_amount: '100', path: [] }],
+    getPathsReceive: async () => [{ source_amount: '2.5', destination_amount: '10', path: [] }],
   };
   const order = await demoOrder(network, registry, pk);
   const prepared = await createPipeline({ network, wallet, registry }).prepare(order.operations, { expiresAt: order.expiresAt });
   expect(prepared.operations.map(o => o.type)).toEqual(['changeTrust','changeTrust','pathPaymentStrictReceive','pathPaymentStrictReceive']);
   expect(prepared.expiresAt).toBe(Math.floor(order.expiresAt / 1000) * 1000);
   expect(() => wallet.signApprovedTx(prepared.tx)).toThrow('tx-not-approved');
-  network.getPathsReceive = async () => [{ source_amount: '60', destination_amount: '100', path: [] }];
+  network.getPathsReceive = async () => [{ source_amount: '60', destination_amount: '10', path: [] }];
   await expect(demoOrder(network, registry, pk)).rejects.toThrow('demo-price');
   wallet.lock();
   expect(wallet.getPublicKey()).toBeNull();

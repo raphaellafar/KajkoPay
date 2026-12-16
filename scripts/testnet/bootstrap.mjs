@@ -51,12 +51,15 @@ async function friendbot(pk) {
 }
 async function send(signer, ops) {
   const acc = await server.loadAccount(signer.publicKey());
-  const b = new TransactionBuilder(acc, { fee: BASE_FEE, networkPassphrase: Networks.TESTNET });
+  const fees = await server.feeStats();
+  const fee = Math.max(Number(BASE_FEE), Math.min(1000000, Number(fees.fee_charged.p95)));
+  const b = new TransactionBuilder(acc, { fee: String(fee), networkPassphrase: Networks.TESTNET });
   ops.forEach((o) => b.addOperation(o));
   const tx = b.setTimeout(60).build();
   tx.sign(signer);
+  log(`  submitting ${Buffer.from(tx.hash()).toString('hex')}`);
   const res = await server.submitTransaction(tx);
-  log(`  tx ${res.hash}`);
+  log(`  confirmed in ledger ${res.ledger}`);
   return res;
 }
 const hasTrust = (acc, a) => acc.balances.some((b) => b.asset_code === a.getCode() && b.asset_issuer === a.getIssuer());
@@ -142,6 +145,21 @@ async function pool(native = false) {
   await send(dist, ops);
 }
 
+// Alternative source of demo liquidity when the native XLM/tUSD pool is empty.
+async function demoOffer() {
+  const amount = flag('usd');
+  if (!amountOk(amount)) die('demo-offer requires --usd N');
+  const st = loadState();
+  const dist = kp(st.distributor);
+  const { USD } = assets(st);
+  const offers = await server.offers().forAccount(dist.publicKey()).limit(200).call();
+  if (offers.records.some(o => o.selling.asset_code === USD.code && o.selling.asset_issuer === USD.issuer
+    && o.buying.asset_type === 'native')) die('existing demo offer, check outstanding balance');
+  await send(dist, [Operation.manageSellOffer({
+    selling: USD, buying: Asset.native(), amount, price: '0.4', offerId: '0',
+  })]);
+}
+
 async function status() {
   const st = loadState(); const { PLN, USD } = assets(st);
   const acc = await server.loadAccount(kp(st.distributor).publicKey()).catch(() => null);
@@ -151,6 +169,6 @@ async function status() {
 }
 
 const cmd = process.argv[2];
-const cmds = { init, mint, fund, pool, 'demo-pool': () => pool(true), status };
+const cmds = { init, mint, fund, pool, 'demo-offer': demoOffer, 'demo-pool': () => pool(true), status };
 if (!cmds[cmd]) die(`usage: ${Object.keys(cmds).join(' | ')}`);
 cmds[cmd]().catch((e) => die(e?.response?.data?.extras?.result_codes ? JSON.stringify(e.response.data.extras.result_codes) : e.message));

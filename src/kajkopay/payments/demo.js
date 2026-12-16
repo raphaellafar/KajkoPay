@@ -20,8 +20,8 @@ export async function activateDemo(network, address) {
 export async function demoOrder(network, registry, address) {
   const usd = registry.get('tUSD'), pln = registry.get('tPLN');
   const quotes = await Promise.all([registry.get('XLM'), usd].map((source, i) =>
-    getQuote({ network, source, destination: i ? pln : usd, amount: '100', mode: 'strictReceive' })));
-  if (toStroops(quotes[0].sendMax) > toStroops('500') || toStroops(quotes[1].sendMax) > toStroops('50'))
+    getQuote({ network, source, destination: i ? pln : usd, amount: '10', mode: 'strictReceive' })));
+  if (toStroops(quotes[0].sendMax) > toStroops('50') || toStroops(quotes[1].sendMax) > toStroops('5'))
     throw new PaymentError('demo-price');
   const payments = quotes.map(q => Operation.pathPaymentStrictReceive({
     destination: address, sendAsset: q.source, destAsset: q.destination,

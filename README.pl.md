@@ -239,7 +239,7 @@ W implementacji odniesienia do aktywów w konfiguracji puli należy jednoznaczni
 
 Robocza rekomendacja: osobne konta emitentów testowych PLN i USD, odseparowane konto dystrybucyjne dostarczające środki uczestnikom demo. Właściciel projektu ma kontrolę nad testową emisją; aplikacja nie dysponuje kluczami tych kont.
 
-1. CLI (`scripts/testnet/bootstrap.mjs`; komendy `init`, `mint`, `pool`, `fund`, `status`, uruchamiane przez `npm run bootstrap -- <komenda>`) tworzy lub odczytuje testowe konta operatora i zasila je przez Friendbot. Sekrety są tylko w lokalnym, ignorowanym przez Git pliku `.kajkopay-operator.json`.
+1. CLI (`scripts/testnet/bootstrap.mjs`; komendy `init`, `mint`, `pool`, `demo-offer`, `demo-pool`, `fund`, `status`, uruchamiane przez `npm run bootstrap -- <komenda>`) tworzy lub odczytuje testowe konta operatora i zasila je przez Friendbot. Sekrety są tylko w lokalnym, ignorowanym przez Git pliku `.kajkopay-operator.json`.
 2. Ustawia parametry emisji dla aktywów testowych; dla otwartej płynności demo rekomendowane jest nieograniczanie trustlines obowiązkową autoryzacją, bez clawback i bez uprawnienia do zamrażania. Zweryfikować wymogi protokołu i zawsze dokumentować flagi.
 3. Tworzy trustlines konta dystrybucyjnego i kont testowych. Wysyła tPLN/tUSD operacją Payment z emitentów.
 4. Publikuje wyłącznie konfigurację z publicznymi adresami i opisem aktywów.
