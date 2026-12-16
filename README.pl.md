@@ -1,11 +1,14 @@
 # KajkoPay — koncepcja projektu i specyfikacja architektoniczna MVP
 
-**Wersja:** 0.3  
+**Wersja:** 0.4<br>
 **Data:** 16 grudnia 2026 r.  
 **Projekt:** KajkoPay<br>
 **Hackathon:** Stellar Hacks: Full Orbit (2026)  
-**Status:** zatwierdzone decyzje produktowe i architektoniczne; zakres P0 zaimplementowany w kodzie (stan: sekcja 13, „Stan realizacji”), nie jest to jeszcze wdrożony ani audytowany produkt.  
-**Poprzednia wersja:** v0.2 (specyfikacja przed implementacją); v0.1: ZetPay-koncepcja-i-decyzje-architektoniczne-v0.1.md
+**Status:** P0 wdrożone na [GitHub Pages](https://raphaellafar.github.io/KajkoPay/). Płatność QR sprawdzona na Stellar Testnet. Portfel nie przeszedł niezależnego audytu.
+
+[Repozytorium](https://github.com/raphaellafar/KajkoPay) · [Instrukcja i dowody transakcji](docs/DEMO.md)
+
+**Poprzednie wersje:** v0.3 (implementacja P0 przed wdrożeniem), v0.2 (specyfikacja przed implementacją); v0.1: ZetPay-koncepcja-i-decyzje-architektoniczne-v0.1.md
 
 ## 1. Wizja
 
@@ -77,7 +80,7 @@ Szczegóły implementacyjne ujęte dalej jako **robocze** można doprecyzować p
 4. **Wymiana i płatność w innej walucie**
     - tPLN ↔ tUSD na własnym koncie i do innego konta.
     - Rzeczywiste ścieżki Stellar, ich warunki, kurs i limity ceny.
-    - Główny wariant płatności: Strict Receive. Strict Send planowany jako naturalne uzupełnienie; jeżeli zabraknie czasu, może pozostać P1.
+    - Przelew z przewalutowaniem korzysta ze Strict Receive. Wymiana na własnym koncie obsługuje też Strict Send.
 5. **Płynność**
     - Odczyt stanu natywnej puli tPLN/tUSD, jej rezerw i własnego udziału.
     - Założenie rynku przez inicjalizację puli pustej lub pierwszą wpłatę.
@@ -94,7 +97,7 @@ Szczegóły implementacyjne ujęte dalej jako **robocze** można doprecyzować p
 ### P1 — po kompletnym P0, jeśli wystarczy czasu
 
 - Rozszerzenie obsługi SEP-7 poza żądania płatności KajkoPay.
-- Opcjonalne lokalne kontakty, import świeżego testowego klucza Stellar, Strict Send.
+- Opcjonalne lokalne kontakty i import świeżego testowego klucza Stellar.
 - Orientacyjna wycena sald w tPLN z wyraźnym źródłem i ostrzeżeniem o kursie demonstracyjnym.
 - Dodatkowe pary, np. XLM/tUSD, tylko jeśli pomagają demonstracji.
 - Eksport historii, zaawansowane wykresy, integracja dodatkowych źródeł odczytu.
@@ -290,7 +293,7 @@ Dane szyfrowane w IndexedDB; żadnej jawnej frazy, klucza ani hasła w localStor
 
 Przelew wykorzystuje `Operation.payment` do istniejącego odbiorcy; aktywacja nowego konta to odrębny proces. Dla tPLN/tUSD sprawdź zgodną trustline i jej limit/autoryzację, dostępne saldo i zobowiązania nadawcy. Jeśli destination nie istnieje, pokaż instrukcję aktywacji; nie twórz automatycznie konta na koszt nadawcy bez jego zgody.
 
-Odbiór: pełny adres Stellar, QR tego adresu, status aktywacji i trustlines. W P0 wystarczą zwykłe adresy G...; obsługę muxed addresses, memo i SEP-7 rozwijać w sposób jawny. Jeżeli adres giełdy lub innego odbiorcy wymaga memo, którego UI nie potrafi obsłużyć, zablokuj niekompletną płatność; nie deklaruj uniwersalnej kompatybilności.
+Odbiór obsługuje adres G…, kod QR adresu oraz żądania SEP-7 z ustaloną kwotą i aktywem. KajkoPay dopasowuje wpłatę do żądania po adresie, kwocie, aktywie i identyfikatorze w memo. Portfel nie obsługuje adresów muxed ani dowolnego memo.
 
 ### 8.2. Wymiana i Path Payments
 
@@ -351,7 +354,7 @@ Własny wygląd aplikacji, inspirowany prostotą portfeli płatniczych, nie odwz
 | Start / recovery | Utwórz portfel, odzyskaj portfel, odblokuj. Ostrzeżenia o trybie testowym i backupie. |
 | Portfel | tPLN, tUSD, XLM (dostępne, rezerwa), wyślij, odbierz, wymień, historia. |
 | Wyślij | Adres, waluta źródłowa i docelowa, kwota, wycena i podsumowanie przed podpisem. |
-| Odbierz | Adres, QR, wskaźnik gotowości trustline, kopiowanie. |
+| Odbierz | Adres, QR, gotowość linii zaufania, żądanie z kwotą i walutą, potwierdzenie odbioru. |
 | Wymień | Para, kwota, kurs testowy, limit zmiany ceny, opłaty, potwierdzenie. |
 | Płynność | Pula, rezerwy, własne udziały, wpłać/wycofaj. |
 | Historia | Typ operacji, kwoty, status, czas, pełny hash na żądanie. |
@@ -436,7 +439,7 @@ UI powinien obsługiwać następujące stany bez błędnych deklaracji sukcesu:
 Stan na 16.12.2026. Zaznaczone pozycje zostały zweryfikowane testami lub na żywym Testnecie; uwagi opisują zakres weryfikacji.
 
 - [x] Własna implementacja (bez forka) z przypiętymi zależnościami, własnym UI i licencją Apache-2.0 buduje się powtarzalnie. *(`npm ci`, `npm test`, `npm run build`.)*
-- [ ] GitHub Pages działa na desktop i mobile; PWA można zainstalować w zgodnej przeglądarce. *(Lokalnie: brak błędów instalowalności, service worker aktywny, widok 390 px bez przewijania poziomego. Brak wdrożenia: repozytorium nie ma zdalnego origin.)*
+- [x] [GitHub Pages](https://raphaellafar.github.io/KajkoPay/) udostępnia aplikację przez HTTPS. W dwóch sesjach Chromium sprawdzono płatność przy rozmiarze widoku 375 × 812 px. Lokalnie potwierdzono działanie service workera i brak błędów instalowalności.
 - [x] PL i EN obejmują cały podstawowy przepływ. *(Test zgodności kluczy PL/EN.)*
 - [x] Nowy portfel można utworzyć, zablokować, odblokować i odzyskać z frazy 24 słów. *(Sprawdzone w przeglądarce: utworzenie, odblokowanie po przeładowaniu, usunięcie i odzyskanie z frazy daje ten sam adres; plus wektory SEP-0005.)*
 - [x] Testnet-only i rzeczywiste salda tPLN/tUSD/XLM; poprawna obsługa rezerw.
@@ -447,18 +450,19 @@ Stan na 16.12.2026. Zaznaczone pozycje zostały zweryfikowane testami lub na ży
 - [x] Brak jawnych kluczy w repozytorium, logach, pamięci trwałej i żądaniach sieciowych; zweryfikować w devtools. *(Audyt storage, cache, konsoli i żądań: 0 trafień na 27 wzorców, zob. `docs/DEMO.md`; repozytorium: sekrety operatora w pliku ignorowanym przez Git.)*
 - [x] Historia i linki do eksploratora pokazują faktyczne potwierdzenia.
 - [x] README opisuje build, uruchomienie, testnet, bootstrap, licencję i ograniczenia.
-- [ ] Jury otrzymuje działające demo, instrukcję zasilenia testowymi aktywami i hashe operacji. *(Instrukcja i hashe w `docs/DEMO.md`; brakuje publicznego demo, czyli wdrożenia.)*
+- [x] Dostępne są publiczne demo, [instrukcja zasilenia oraz hashe transakcji](docs/DEMO.md).
 
 ### Stan realizacji
 
 - **P0 w kodzie:** portfel i sejf, salda i rezerwy, przelewy, Strict Receive i Strict Send, natywna pula (inicjalizacja, dodanie, wycofanie, zamknięcie trustline udziałów), historia, PL/EN, PWA, CLI operatora.
-- **Testy:** 32 testy jednostkowe (m.in. wektory SEP-0005, sejf, kwoty, ID puli, przepływy płatności i wymiany) oraz scenariusz na żywym Testnecie.
-- **Do zrobienia przed zgłoszeniem:** zasilenie puli XLM/tUSD i sprawdzenie demo oraz QR na żywym Testnecie, wdrożenie na GitHub Pages i test na urządzeniach, pomiar KDF na telefonie, wideo.
+- **Testy i wdrożenie.** [GitHub Actions](https://github.com/raphaellafar/KajkoPay/actions/runs/49827440462) zakończył 39 testów jednostkowych, zbudował aplikację i opublikował wersję `1384dac`. Kolejne zmiany na `main` uruchamiają ten sam proces.
+- **Publiczne demo.** Konto tymczasowe otrzymuje XLM od Friendbota i kupuje tUSD przez ofertę SDEX. Osobna pula XLM/tUSD nie jest potrzebna. W [płatności QR](https://stellar.expert/explorer/testnet/tx/397214ff1230fa792c2e61e25ade47c784e87833a5709437f9bad5d897bf464f) płatnik wydał 2,5161050 tUSD, a odbiorca otrzymał 10 tPLN. [Efekty transakcji](https://horizon-testnet.stellar.org/transactions/397214ff1230fa792c2e61e25ade47c784e87833a5709437f9bad5d897bf464f/effects) potwierdzają użycie puli tPLN/tUSD.
+- **Przed zgłoszeniem** pozostają test instalacji PWA na fizycznym telefonie, pomiar czasu wyprowadzania klucza z hasła na telefonie i nagranie wideo.
 - **Poza zakresem (bez zmian):** Fee Bump, sponsorowane rezerwy, EUR, fiat, mainnet, muxed, dowolne memo i pełna obsługa SEP-7.
 
 ## 14. Plan realizacji i pokaz dla jury
 
-Daty orientacyjne. Priorytet: rzeczywiste działanie P0.
+Pierwotny harmonogram. Wdrożenie i test publicznej płatności zakończono 16 grudnia. Aktualny stan opisuje sekcja 13.
 
 | Etap | Zakres | Warunek zakończenia |
 |---|---|---|
@@ -484,11 +488,11 @@ Szybkie demo w dwóch kartach z płatnością QR opisuje [instrukcja](docs/DEMO.
 7. Wycofaj część udziałów B przez KajkoPay. Pokaż faktycznie otrzymane tPLN/tUSD.
 8. Wyjaśnij: portfel i rynek działają bez własnego backendu, aktywa są testowe, realne waluty i sponsorowanie są następnym etapem.
 
-## 15. Otwarte szczegóły implementacyjne (nie blokują startu)
+## 15. Ustalenia i dalsze testy
 
 | Temat | Co trzeba ustalić / przetestować |
 |---|---|
-| Repo i build | Właściciel i adres repozytorium, kompatybilny Node i menedżer pakietów, CI. |
+| Repo i build | [raphaellafar/KajkoPay](https://github.com/raphaellafar/KajkoPay), Node.js 22, npm, GitHub Actions i GitHub Pages. |
 | Vault | Konkretne biblioteki, parametry KDF, format wersjonowania, czas automatycznej blokady i testy na telefonie. |
 | Endpointy | CORS, dostępność path search, opłaty, explorer Testnet i zachowanie po resecie. |
 | Emisja | Publiczne adresy emitentów, ilości i faktyczne flagi, bezpieczna lokalna procedura operatora. |
@@ -512,7 +516,7 @@ Docelowy PLN to odrębne wyzwanie biznesowe i regulacyjne. Token oparty na PLN n
 - [StellarTerm — wzorzec funkcjonalny: kod źródłowy, README i licencja](https://github.com/stellarterm/stellarterm)
 - [Stellar SDK JavaScript](https://github.com/stellar/js-stellar-sdk)
 - [SEP-0005 — standard deterministycznych kluczy Stellar](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0005.md)
-- [SEP-0007 — URI żądań podpisu/płatności (do oceny przed integracją)](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0007.md)
+- [SEP-0007 — URI żądań podpisu/płatności](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0007.md)
 - [CAP-0038 — natywny AMM, udziały i rezerwy](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0038.md)
 - [Stellar — dokumentacja operacji JS SDK](https://stellar.github.io/js-stellar-base/Operation.html)
 - [Stellar — dokumentacja deweloperska](https://developers.stellar.org/)

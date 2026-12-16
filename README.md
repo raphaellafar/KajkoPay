@@ -13,8 +13,7 @@ Full specification: [README.pl.md](README.pl.md) (Polish).
 
 A merchant asks for **10 tPLN**. A customer pays in **tUSD**. Stellar converts and delivers the exact requested amount in one operation. Anyone with the two test assets can contribute to the public liquidity pool.
 
-Run `npm ci && npm run dev` with Node 22.22 or later. Open the local URL in two tabs.
-This is a live Testnet client. The configured assets need active XLM → tUSD and tUSD → tPLN routes. For a fresh market, complete the one-time setup below first.
+Open [KajkoPay](https://raphaellafar.github.io/KajkoPay/) in two tabs. The public demo uses a standing XLM → tUSD offer on Stellar’s decentralized exchange and a shared tUSD → tPLN pool. Both routes require available liquidity. For local setup, see [Run](#run).
 
 1. In each tab choose **Try interactive demo**. Friendbot activates a new in-memory account. Review and sign the setup transaction in each tab, one at a time. If prices move, retry with a fresh quote.
 2. Setup creates two trustlines, buys 10 tUSD with test XLM, then spends part of those dollars to buy 10 tPLN. The demo rejects quotes above 50 XLM or 5 tUSD respectively. These are demo limits, not market prices.
@@ -27,13 +26,14 @@ Demo keys disappear on reload, exit or automatic lock (five minutes since key cr
 
 ### Verified on Stellar Testnet · 16 December 2026
 
-Two independent browser sessions completed this flow with the public issuer configuration. The payer imported a QR image, selected tUSD and signed. The merchant screen detected the matching payment.
+Two independent Chromium sessions completed this flow on [GitHub Pages](https://raphaellafar.github.io/KajkoPay/) after the [successful deployment of `1384dac`](https://github.com/raphaellafar/KajkoPay/actions/runs/49827440462). The payer imported a QR image, selected tUSD and signed. The merchant screen detected the matching payment.
 
 | Step | Evidence |
 | --- | --- |
 | Demo liquidity at 0.4 test XLM per tUSD | [SDEX offer](https://stellar.expert/explorer/testnet/tx/87d8ab5384a9b7b80adf867901cf2bfe18c1a66ff4897a267b6ffdcb876c0468) |
-| Account setup and funding | [Merchant](https://stellar.expert/explorer/testnet/tx/7fac1bf7ce86f02255a09676ec860c456bd6ad5728258501f3c6b53bc06d3068) · [Customer](https://stellar.expert/explorer/testnet/tx/7655db5c2acb2b79fe4e7a5b602005ffa200bcea12918d2cf023ee73ca2c7542) |
-| 2.5126664 tUSD → exactly 10 tPLN | [Strict Receive payment](https://stellar.expert/explorer/testnet/tx/a062a2f3ef7d9b05eb7cb4a98833516d943e3147328dc4ed35020842b98f0547) · [Horizon effects showing `liquidity_pool_trade`](https://horizon-testnet.stellar.org/transactions/a062a2f3ef7d9b05eb7cb4a98833516d943e3147328dc4ed35020842b98f0547/effects) |
+| Public demo setup | [Merchant](https://stellar.expert/explorer/testnet/tx/08df596f0531ffd0fb0630e1ca94e592d7764663d6a3945e4dfdc81bacfd65af) · [Customer](https://stellar.expert/explorer/testnet/tx/5f5feda1ed34e5923a95d406c668df799500a044a62c93cbb1c299178b2fed4d) |
+| Public QR payment — 2.5161050 tUSD → exactly 10 tPLN | [Strict Receive payment](https://stellar.expert/explorer/testnet/tx/397214ff1230fa792c2e61e25ade47c784e87833a5709437f9bad5d897bf464f) · [Horizon effects showing `liquidity_pool_trade`](https://horizon-testnet.stellar.org/transactions/397214ff1230fa792c2e61e25ade47c784e87833a5709437f9bad5d897bf464f/effects) |
+| Earlier local browser test — 2.5126664 tUSD → 10 tPLN | [Payment](https://stellar.expert/explorer/testnet/tx/a062a2f3ef7d9b05eb7cb4a98833516d943e3147328dc4ed35020842b98f0547) |
 
 [Testnet transaction evidence and reset instructions (Polish)](docs/DEMO.md)
 
@@ -53,6 +53,8 @@ Two independent browser sessions completed this flow with the public issuer conf
 | Backend | **None.** Browser → Horizon/Friendbot directly |
 
 ## Run
+
+Use Node.js 22.22 and npm. On pushes to `main`, [GitHub Actions](.github/workflows/pages.yml) runs the unit tests, builds the static site and deploys `dist/` to GitHub Pages. The 16 December build passed all 39 unit tests. The live browser test was run separately.
 
 ```bash
 npm ci
@@ -92,7 +94,7 @@ scripts/testnet/   operator CLI          tests/   unit + integration
 
 - KajkoPay is not a fork of StellarTerm and contains none of its code; StellarTerm is only a functional reference (see `NOTICE`, README.pl.md §4).
 - No Fee Bump / sponsored reserves, no EUR, no fiat, no mainnet (by decision).
-- Only unsigned Testnet SEP-7 pay requests with a fixed amount, G address and registered asset are supported. Optional memo must be an KajkoPay request ID. No muxed addresses, general memos, callbacks or transaction URIs.
+- Only unsigned Testnet SEP-7 pay requests with a fixed amount, G address and registered asset are supported. Optional memo must be a KajkoPay request ID. No muxed addresses, general memos, callbacks or transaction URIs.
 - CSP allows `connect-src https:` so a custom Testnet Horizon can be configured; tighten when hosting.
 - KDF cost (600k PBKDF2) not yet benchmarked on phones; no browser E2E suite in CI.
 

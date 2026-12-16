@@ -1,16 +1,36 @@
 # KajkoPay — demo i dowody on-chain (Testnet)
 
-Wszystkie aktywa są testowe. Adresy emitentów: `public/config.json`. Hashe pochodzą z przebiegów z 16.12.2026
-(po resecie Testnetu stan trzeba odbudować: `npm run bootstrap -- init`, `mint`, `pool`).
+[Otwórz KajkoPay](https://raphaellafar.github.io/KajkoPay/) · [Wdrożenie wersji `1384dac`](https://github.com/raphaellafar/KajkoPay/actions/runs/49827440462) · [Adresy emitentów](../public/config.json)
 
-## Szybkie demo bez pomocy operatora podczas pokazu
+**Tylko Stellar Testnet.** Aktywa nie mają wartości pieniężnej. Do demonstracji nie potrzebujesz własnej frazy odzyskiwania ani dostępu do konta operatora.
 
-Wymagane są działające ścieżki XLM → tUSD i tUSD → tPLN. Po resecie sieci przygotuj pulę tPLN/tUSD oraz ofertę tUSD za XLM według [README](../README.md#testnet-bootstrap-operator-local-only). Polecenie `npm run bootstrap -- demo-offer --usd 4000` wystawia na SDEX 4000 tUSD po 0,4 testowego XLM za sztukę. Przed pokazem sprawdź, czy oferta nadal ma środki. Pula XLM/tUSD nie jest wymagana.
+## Szybkie demo w dwóch kartach
 
-1. Uruchom `npm ci && npm run dev`. Otwórz adres lokalny w dwóch kartach. W każdej kolejno wybierz **Wypróbuj demo**, sprawdź warunki wymiany i podpisz transakcję. Demo kończy się po przeładowaniu, wyjściu lub automatycznej blokadzie.
+1. Otwórz [publiczną aplikację](https://raphaellafar.github.io/KajkoPay/) w dwóch kartach. W każdej kolejno wybierz **Wypróbuj demo**, sprawdź warunki wymiany i podpisz transakcję. Friendbot zasila konto w XLM. Aplikacja tworzy dwie linie zaufania, kupuje 10 tUSD, po czym część tej kwoty wymienia na 10 tPLN.
 2. W pierwszej karcie wybierz **Odbierz**, wpisz 10 tPLN i pokaż kod QR. Skopiuj żądanie. Pozostaw ekran otwarty.
 3. W drugiej karcie wybierz **Wyślij**, wklej URI lub wczytaj zdjęcie kodu. Sprawdź adres, wybierz tUSD, pobierz wycenę i potwierdź płatność.
 4. W pierwszej karcie sprawdź potwierdzenie i link do eksploratora. Aplikacja porównuje odbiorcę, kwotę, aktywo i identyfikator memo wśród ostatnich 50 operacji. Zamknięcie ekranu wyłącza sprawdzanie, ale nie unieważnia kodu QR.
+
+Po odświeżeniu strony, wyjściu z demo lub automatycznej blokadzie tracisz dostęp do tymczasowego konta. Aby uruchomić aplikację lokalnie, wykonaj `npm ci && npm run dev`.
+
+## Test publicznej wersji z 16 grudnia 2026 r.
+
+W dwóch sesjach Chromium przetestowano import obrazu QR, płatność Strict Receive, automatyczne potwierdzenie odbioru oraz unieważnienie wyceny po zmianie kwoty.
+
+| Krok | Wynik i dowód |
+|---|---|
+| Zasilenie dwóch portfeli | [Odbiorca](https://stellar.expert/explorer/testnet/tx/08df596f0531ffd0fb0630e1ca94e592d7764663d6a3945e4dfdc81bacfd65af) · [Płatnik](https://stellar.expert/explorer/testnet/tx/5f5feda1ed34e5923a95d406c668df799500a044a62c93cbb1c299178b2fed4d) |
+| Płatność QR | [Płatnik wydał 2,5161050 tUSD, odbiorca dostał dokładnie 10 tPLN](https://stellar.expert/explorer/testnet/tx/397214ff1230fa792c2e61e25ade47c784e87833a5709437f9bad5d897bf464f) |
+| Wykonanie wymiany | [Horizon](https://horizon-testnet.stellar.org/transactions/397214ff1230fa792c2e61e25ade47c784e87833a5709437f9bad5d897bf464f/effects) potwierdza udział natywnej puli przez efekt `liquidity_pool_trade`. |
+
+Kwota w tUSD zależy od aktualnego kursu. Powyższy wynik dotyczy jednej transakcji.
+
+## Przygotowanie rynku przez operatora
+
+Po resecie Testnetu wykonaj kolejno `init`, `mint`, `pool` i `demo-offer` według [instrukcji w README](../README.md#testnet-bootstrap-operator-local-only). Starsze transakcje mogą po resecie zniknąć z eksploratora.
+
+- **XLM → tUSD** obsługuje [oferta SDEX](https://stellar.expert/explorer/testnet/tx/87d8ab5384a9b7b80adf867901cf2bfe18c1a66ff4897a267b6ffdcb876c0468) na początkowe 4000 tUSD po 0,4 testowego XLM za sztukę. Przed pokazem sprawdź, czy oferta nadal ma środki. Osobna pula XLM/tUSD nie jest wymagana.
+- **tUSD → tPLN** korzysta z publicznego rynku Stellar. Podczas testu płatności QR wymianę wykonała pula tPLN/tUSD.
 
 ## Opcjonalne zasilenie trwałego portfela przez operatora
 
