@@ -1,0 +1,9 @@
+/.idea/*
+!/.idea/kajkopay.iml
+!/.idea/.name
+node_modules/
+dist/
+.amberpay-operator.json
+.kajkopay-operator.json
+*.log
+.env*

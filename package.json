@@ -1,0 +1,31 @@
+{
+  "name": "kajkopay",
+  "version": "0.1.0",
+  "description": "KajkoPay — open-source, self-custodial Stellar Testnet payment wallet (PWA)",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "bootstrap": "node scripts/testnet/bootstrap.mjs",
+    "test:integration": "node tests/integration/testnet-e2e.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.0",
+    "@scure/bip39": "^2.5.0",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

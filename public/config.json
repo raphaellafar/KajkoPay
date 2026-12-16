@@ -1,0 +1,29 @@
+{
+  "network": "testnet",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "assets": [
+    {
+      "type": "native",
+      "symbol": "XLM"
+    },
+    {
+      "type": "credit",
+      "code": "tPLN",
+      "issuer": "GCKTBML2I6R3THAGDDL4BAPRUQ6BHUV67GQNK754KT3DBWZBCL3JCOBD"
+    },
+    {
+      "type": "credit",
+      "code": "tUSD",
+      "issuer": "GBHAYLQDLIV5NKIK5HAXAW3YL6H3QN7G2SDWLFGX7FEJV4QG4YPXJHBO"
+    }
+  ],
+  "pools": [
+    {
+      "assets": [
+        "tPLN",
+        "tUSD"
+      ],
+      "feeBps": 30
+    }
+  ]
+}

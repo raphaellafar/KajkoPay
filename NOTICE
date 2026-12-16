@@ -1,0 +1,14 @@
+KajkoPay
+Copyright 2026 KajkoPay contributors
+
+Licensed under the Apache License, Version 2.0.
+
+This version of KajkoPay is an independent implementation and does not include
+source code from StellarTerm (https://github.com/stellarterm/stellarterm, Apache-2.0).
+If StellarTerm code is merged in later, its LICENSE/NOTICE attributions and a
+statement of changes must be added here. KajkoPay is not affiliated with or endorsed by
+the Stellar Development Foundation or Ultra Stellar.
+
+Third-party runtime dependencies (see package-lock.json for exact versions):
+  @stellar/stellar-sdk (Apache-2.0), @scure/bip39 (MIT), @noble/hashes (MIT),
+  qrcode-generator (MIT).
