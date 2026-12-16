@@ -1,5 +1,7 @@
 # KajkoPay
 
+[Open the live Testnet demo](https://raphaellafar.github.io/KajkoPay/) · [Payment walkthrough](#try-a-cross-currency-payment)
+
 Open-source, self-custodial payment wallet on **Stellar Testnet** (PWA, PL/EN) — hackathon
 *Stellar Hacks: Full Orbit* (<https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail>).
 Full specification: [README.pl.md](README.pl.md) (Polish).
