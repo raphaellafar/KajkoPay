@@ -6,9 +6,13 @@ KajkoPay turns a browser into a point of sale. The cashier taps Cappuccino and s
 
 ## Try it in two tabs
 
-[Walkthrough](KajkoPay.mp4) · [Demo instructions](../README.md#try-a-cross-currency-payment) · [Inspect the payment](https://stellar.expert/explorer/testnet/tx/8e2e9dd0bc7038f5cb183c6bfa1909d2881ba0405dff96a8e263316c00a8948e)
+[Walkthrough](KajkoPay.mp4) · [Demo instructions](../README.md#try-a-cross-currency-payment) · [Inspect the payment](https://stellar.expert/explorer/testnet/tx/044d004d2a065d37262471381ec3c6c9920d71fb081a60a14a3ab279bb1009dc)
 
-In our Testnet run, the customer spent 2.5195506 tUSD plus the XLM network fee. The register received exactly 10 tPLN. The cashier could match the sale by its unique memo even when two coffees had the same price.
+In our Testnet run, the customer spent 2.5230033 tUSD plus the XLM network fee. The register received exactly 10 tPLN. The cashier could match the sale by its unique memo even when two coffees had the same price.
+
+## A passkey for the tip
+
+After checkout the visitor can tip the same merchant using a WebAuthn passkey. An ephemeral fee payer deploys and funds a Soroban smart account with one test XLM. The visitor signs the tip without managing a second seed phrase. [Verify the tip](https://stellar.expert/explorer/testnet/tx/c6556971d94c0c665d69af7f0e17e7a196880a0e145467f6edc67a5bed2cf589).
 
 ## Why Stellar
 

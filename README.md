@@ -1,6 +1,6 @@
 # KajkoPay · Cross-currency point of sale
 
-[Watch the 35-second walkthrough](docs/KajkoPay.mp4) · [Hackathon pitch](docs/PITCH.md)
+[Watch the 45-second walkthrough](docs/KajkoPay.mp4) · [Hackathon pitch](docs/PITCH.md)
 
 [Open the live Testnet demo](https://raphaellafar.github.io/KajkoPay/) · [Payment walkthrough](#try-a-cross-currency-payment)
 
@@ -21,6 +21,14 @@ A merchant asks for **10 tPLN**. A customer pays in **tUSD**. Stellar converts a
 4. Return to POS. Check the explorer link and choose **New order** to see session sales. Only matched orders observed while the register is open count. Locking clears sales. Closing a request stops polling but does not revoke the QR or prevent duplicate transfers.
 
 [Verified POS payment on 17 December 2026](https://horizon-testnet.stellar.org/transactions/8e2e9dd0bc7038f5cb183c6bfa1909d2881ba0405dff96a8e263316c00a8948e/operations) · 2.5195506 tUSD → exactly 10 tPLN in a two-tab Chromium test of the local build.
+
+### Optional passkey tip
+
+After a confirmed demo payment from a request, keep the customer receipt open. Choose **Prepare sponsor**, **Create passkey and fund account**, then verify the destination and **Sign tip of 1 XLM**. Use HTTPS or localhost. This flow uses [Smart Account Kit](https://github.com/stellar/smart-account-kit) and the OpenZeppelin v0.8.0 smart account on Soroban Testnet. A disposable Friendbot account deploys the contract, funds it with exactly one test XLM and pays the fees. Only the tip uses WebAuthn. The original cross-currency payment is independent.
+
+Closing the receipt discards the in-memory session. The contract remains on-chain and the passkey may remain in your credential manager. No recovery flow is provided for this demo. The integration is unaudited.
+
+Production preview tested with Chromium and a virtual authenticator on 17 December 2026. [Coffee payment](https://stellar.expert/explorer/testnet/tx/044d004d2a065d37262471381ec3c6c9920d71fb081a60a14a3ab279bb1009dc) and [smart account tip](https://stellar.expert/explorer/testnet/tx/c6556971d94c0c665d69af7f0e17e7a196880a0e145467f6edc67a5bed2cf589) reached the same merchant.
 
 Demo keys disappear on reload, exit or automatic lock (five minutes since key creation or last signature). Existing encrypted wallets are untouched. For persistent access, use **Create wallet** instead. Never use a real recovery phrase.
 
@@ -43,18 +51,18 @@ Two independent Chromium sessions completed this flow on [GitHub Pages](https://
 |---|---|
 | Wallet | 24-word BIP-39 phrase, SEP-0005 key (`m/44'/148'/0'`), backup quiz, recovery, lock/unlock/delete |
 | Vault | PBKDF2-SHA256 (600k) → AES-256-GCM via Web Crypto, random salt/IV, authenticated metadata, IndexedDB |
-| Signing | Local only; a transaction is signed only after the user approved that exact XDR; Testnet passphrase enforced |
+| Classic signing | Local only; a transaction is signed only after the user approved that exact XDR; Testnet passphrase enforced |
 | Balances | XLM available vs. reserve (sponsoring-aware), trustlines for the registered assets |
 | Payments | Same-asset `payment`, QR/address, fixed-amount SEP-7 requests, destination checks (active, trustline, limit) |
 | FX | Real Horizon path search; `pathPaymentStrictReceive` / `StrictSend`, 1 % tolerance, 60 s quote validity; own swap and FX payment to another account |
 | Liquidity | Native Stellar AMM (tPLN/tUSD): create/seed pool, add, withdraw, close share trustline |
 | History | Payments, path payments, LP deposits/withdrawals grouped by tx hash + explorer links |
 | Delivery | Static build, relative base (GitHub Pages), service-worker shell cache, manifest |
-| Backend | **None.** Browser → Horizon/Friendbot directly |
+| Backend | **None.** Browser → Horizon, Friendbot and Stellar RPC directly |
 
 ## Run
 
-Use Node.js 22.22 and npm. On pushes to `main`, [GitHub Actions](.github/workflows/pages.yml) runs the unit tests, builds the static site and deploys `dist/` to GitHub Pages. The 16 December build passed all 39 unit tests. The live browser test was run separately.
+Use Node.js 22.22 and npm. On pushes to `main`, [GitHub Actions](.github/workflows/pages.yml) runs the unit tests, builds the static site and deploys `dist/` to GitHub Pages. The live browser test was run separately.
 
 ```bash
 npm ci

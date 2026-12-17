@@ -63,3 +63,20 @@ STRINGS.en.err['bad-request'] = 'Cannot read this request. Use a valid KajkoPay 
 STRINGS.pl.err['bad-request'] = 'Nie można odczytać żądania. Użyj prawidłowego kodu QR lub URI płatności KajkoPay Testnet.';
 STRINGS.en.err['demo-price'] = 'Demo price limit exceeded. Check liquidity and retry.';
 STRINGS.pl.err['demo-price'] = 'Przekroczono limit ceny demo. Sprawdź płynność i ponów próbę.';
+
+STRINGS.en.tip = {
+  title: 'Optional · Tip 1 test XLM with a passkey',
+  info: 'A separate Friendbot account covers fees and funds a temporary smart account. Closing ends access. Your device may retain the passkey. Tip recipient:',
+  start: '1 · Prepare sponsor', create: '2 · Create passkey and fund account', sign: '3 · Sign tip of 1 XLM',
+  wait: 'Check your device and wait for Testnet confirmation…', paid: 'Tip confirmed · 1 XLM',
+  failed: 'Setup stopped. No tip was sent.', unknown: 'Tip unconfirmed. Check the account before trying again.',
+  unsupported: 'Passkeys need a compatible device and HTTPS or localhost.',
+};
+STRINGS.pl.tip = {
+  title: 'Opcjonalny napiwek · 1 testowy XLM przez passkey',
+  info: 'Osobne konto z Friendbota pokrywa opłaty i zasila tymczasowe konto kontraktowe. Zamknięcie kończy dostęp. Klucz dostępu może pozostać na urządzeniu. Odbiorca napiwku:',
+  start: '1 · Przygotuj sponsora', create: '2 · Utwórz klucz dostępu i zasil konto', sign: '3 · Podpisz napiwek 1 XLM',
+  wait: 'Sprawdź urządzenie i poczekaj na potwierdzenie z Testnetu…', paid: 'Napiwek potwierdzony · 1 XLM',
+  failed: 'Konfiguracja przerwana. Napiwek nie został wysłany.', unknown: 'Brak potwierdzenia napiwku. Sprawdź konto przed kolejną próbą.',
+  unsupported: 'Klucz dostępu wymaga zgodnego urządzenia i HTTPS lub localhost.',
+};

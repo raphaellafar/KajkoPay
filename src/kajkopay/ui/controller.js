@@ -1,3 +1,4 @@
+import { advanceTip } from '../payments/tip.js';
 import { menu } from '../payments/pos.js';
 import { makeRequest, parseRequest, findReceipt } from '../payments/request.js';
 import { activateDemo, demoOrder } from '../payments/demo.js';
@@ -280,7 +281,12 @@ export const actions = {
       const result = await pipeline.confirmAndSend(prepared);
       if (!wallet.isUnlocked()) return;
       S.result = result; S.confirm = null;
-      if (result.state === 'confirmed' && S.form.imported) S.form = {};
+      if (result.state === 'confirmed' && S.form.imported) {
+        if (S.demo && prepared.operations.length === 1 && prepared.operations[0].to) {
+          result.tip = { to: prepared.operations[0].to, stage: 'start' };
+        }
+        S.form = {};
+      }
       if (setup && result.state === 'confirmed') {
         S.view = S.customer ? 'send' : 'pos';
         S.form = S.customer ? { ...S.customer, imported: true, src: 'tUSD' } : {};
@@ -291,7 +297,15 @@ export const actions = {
     } catch (e) { S.confirm = null; fail(e); }
     render();
   },
-  txClose: () => { S.result = null; render(); },
+  tip: async () => {
+    const tip = S.result?.tip;
+    if (!tip || !S.demo || !wallet.isUnlocked()) return;
+    const task = advanceTip(tip, async () => (await import('../payments/passkey.js')).provision());
+    render();
+    await task;
+    render();
+  },
+  txClose: () => { if (!S.result?.tip?.pending) S.result = null; render(); },
 };
 
 async function startTx(operations, options) {

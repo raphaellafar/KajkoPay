@@ -70,3 +70,9 @@ Sprawdzono localStorage, sessionStorage, cookies, IndexedDB, nazwy plików w cac
 sieciowe (URL, treść, nagłówki) pod kątem frazy (pełnej i par kolejnych słów), klucza prywatnego i haseł: **0 trafień na 27 wzorców**.
 Żądania szły wyłącznie do hosta aplikacji, `horizon-testnet.stellar.org` i `friendbot.stellar.org`.
 W IndexedDB jest tylko zaszyfrowany kontener (`version, kdf, iterations, cipher, publicKey, salt, iv, ciphertext`).
+
+## Opcjonalny napiwek przez passkey
+
+Po potwierdzeniu płatności w karcie klienta pozostaw otwarte okno wyniku. Przygotuj sponsora, utwórz klucz dostępu, sprawdź odbiorcę i podpisz napiwek 1 testowego XLM. Osobne konto z Friendbota płaci za operacje i zasila kontrakt. Zamknięcie okna kończy sesję kontraktu. Klucz może pozostać w menedżerze haseł. Płatność za kawę działa niezależnie od napiwku.
+
+[Test na Stellar Testnet z wirtualnym uwierzytelniaczem Chromium](https://stellar.expert/explorer/testnet/tx/c6556971d94c0c665d69af7f0e17e7a196880a0e145467f6edc67a5bed2cf589)

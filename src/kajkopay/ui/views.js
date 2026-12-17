@@ -250,9 +250,22 @@ function confirmModal() {
     <div class="kvl"><span>${esc(t('tx.expires'))}</span><b>${esc(new Date(p.expiresAt).toLocaleTimeString(getLang()))}</b></div>
     <div class="row">${btn(S.confirm.sending ? t('tx.sending') : t('tx.sign'), 'txSign', 'primary')}${btn(t('tx.cancel'), 'txCancel', 'ghost')}</div></div></div>`;
 }
+function tipView(tip) {
+  if (!tip) return '';
+  const supported = window.isSecureContext && window.PublicKeyCredential;
+  const action = supported && ['start', 'create', 'sign'].includes(tip.stage);
+  return `<hr><h3>${t('tip.title')}</h3>
+    <p class="small">${t('tip.info')}</p>
+    <p class="mono small">${esc(tip.to)}</p>
+    ${tip.wallet ? `<p class="small mono">Smart Account · ${esc(tip.wallet.contractId)}</p>` : ''}
+    <div role="status">${!supported ? t('tip.unsupported') : tip.pending ? t('tip.wait')
+      : action ? btn(t('tip.' + tip.stage), 'tip', 'primary') : t('tip.' + tip.stage)}</div>
+    ${tip.hash ? `<a target="_blank" rel="noopener noreferrer" href="${esc(explorerTx(tip.hash))}">${t('history.explorer')}</a>` : ''}`;
+}
+
 function resultModal() {
   const r = S.result;
   const codes = r.codes ? `<div class="muted small">${esc(t('tx.codes'))}: <span class="mono">${esc(JSON.stringify(r.codes))}</span></div>` : '';
   return `<div class="modal"><div class="sheet"><h2 class="${r.state}">${esc(t(`tx.${r.state}`))}</h2>${r.state === 'unknown' ? `<div class="alert warn">${esc(t('tx.unknown'))}</div>` : ''}${codes}
-    <p>${esc(t('tx.hash'))}: <a class="mono" href="${esc(explorerTx(r.hash))}" target="_blank" rel="noopener noreferrer">${esc(short(r.hash, 10))}</a></p>${btn(t('tx.close'), 'txClose', 'primary')}</div></div>`;
+    <p>${esc(t('tx.hash'))}: <a class="mono" href="${esc(explorerTx(r.hash))}" target="_blank" rel="noopener noreferrer">${esc(short(r.hash, 10))}</a></p>${tipView(r.tip)}${r.tip?.pending ? '' : btn(t('tx.close'), 'txClose')}</div></div>`;
 }
