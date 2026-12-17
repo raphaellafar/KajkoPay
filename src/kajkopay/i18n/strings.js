@@ -1,7 +1,8 @@
 export const STRINGS = {
   pl: {
     app: 'KajkoPay', testnet: 'TESTNET · aktywa bez wartości', notReady: 'Konfiguracja aktywów nie jest gotowa (brak adresów emitentów). Uruchom: npm run bootstrap -- init',
-    nav: { wallet: 'Portfel', send: 'Wyślij', receive: 'Odbierz', swap: 'Wymień', liquidity: 'Płynność', history: 'Historia', settings: 'Ustawienia' },
+    pos: {"pitch": "Sprzedawca ustala cenę w tPLN. Klient płaci w tUSD.", "start": "Otwórz kasę demo", "buyer": "Otwórz demo klienta", "pick": "Wybierz kawę lub wpisz własną kwotę.", "sales": "Sprzedaż w tej sesji", "note": "Do zablokowania portfela. Tylko potwierdzone zamówienia z tej kasy.", "next": "Nowe zamówienie", "pay": "Zapłać w drugiej karcie", "verify": "Sprawdź odbiorcę przed zapłatą.", "order": "Zamówienie"},
+    nav: { pos: 'POS', wallet: 'Portfel', send: 'Wyślij', receive: 'Odbierz', swap: 'Wymień', liquidity: 'Płynność', history: 'Historia', settings: 'Ustawienia' },
     start: { title: 'Portfel testowy na Stellar', lead: 'Bez rejestracji. Klucze zostają na Twoim urządzeniu. Aktywa są wyłącznie testowe.', create: 'Utwórz nowy portfel', restore: 'Odzyskaj z frazy', unlock: 'Odblokuj', password: 'Hasło', wipe: 'Usuń lokalny portfel' },
     create: { title: 'Twoja fraza odzyskiwania', warn: 'Zapisz te 24 słowa offline. Kto je zna, kontroluje konto. Bez nich i bez tego urządzenia nie odzyskasz dostępu. Pokazujemy je tylko raz.', saved: 'Zapisałem frazę', confirmTitle: 'Potwierdź backup', confirmLead: 'Podaj słowa o numerach:', wrongWord: 'Niepoprawne słowa. Sprawdź swój backup.', setPassword: 'Ustaw hasło blokady', passwordHint: 'Min. 8 znaków. Hasło chroni dane lokalnie; nie zastępuje frazy.', repeat: 'Powtórz hasło', mismatch: 'Hasła się różnią lub są za krótkie.', finish: 'Utwórz portfel', working: 'Szyfrowanie…' },
     restore: { title: 'Odzyskaj portfel', phrase: 'Fraza (24 słowa)', invalid: 'Nieprawidłowa fraza (sprawdź słowa i kolejność).', go: 'Odzyskaj' },
@@ -17,7 +18,8 @@ export const STRINGS = {
   },
   en: {
     app: 'KajkoPay', testnet: 'TESTNET · assets have no value', notReady: 'Asset configuration is not ready (issuer addresses missing). Run: npm run bootstrap -- init',
-    nav: { wallet: 'Wallet', send: 'Send', receive: 'Receive', swap: 'Swap', liquidity: 'Liquidity', history: 'History', settings: 'Settings' },
+    pos: {"pitch": "Price in tPLN. Get paid by customers holding tUSD.", "start": "Open demo register", "buyer": "Start customer demo", "pick": "Pick a coffee or enter a custom amount.", "sales": "Session sales", "note": "Confirmed register orders only. Cleared on lock.", "next": "New order", "pay": "Pay in a second tab", "verify": "Verify the recipient before paying.", "order": "Order"},
+    nav: { pos: 'POS', wallet: 'Wallet', send: 'Send', receive: 'Receive', swap: 'Swap', liquidity: 'Liquidity', history: 'History', settings: 'Settings' },
     start: { title: 'Test wallet on Stellar', lead: 'No sign-up. Keys stay on your device. Assets are test-only.', create: 'Create new wallet', restore: 'Recover from phrase', unlock: 'Unlock', password: 'Password', wipe: 'Delete local wallet' },
     create: { title: 'Your recovery phrase', warn: 'Write these 24 words down offline. Anyone who knows them controls the account. Without them and this device you cannot recover access. Shown only once.', saved: 'I saved the phrase', confirmTitle: 'Confirm backup', confirmLead: 'Enter the words numbered:', wrongWord: 'Wrong words. Check your backup.', setPassword: 'Set a lock password', passwordHint: 'Min. 8 characters. It protects local data; it does not replace the phrase.', repeat: 'Repeat password', mismatch: 'Passwords differ or are too short.', finish: 'Create wallet', working: 'Encrypting…' },
     restore: { title: 'Recover wallet', phrase: 'Phrase (24 words)', invalid: 'Invalid phrase (check words and order).', go: 'Recover' },

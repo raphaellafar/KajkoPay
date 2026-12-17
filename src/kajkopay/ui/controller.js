@@ -1,3 +1,4 @@
+import { menu } from '../payments/pos.js';
 import { makeRequest, parseRequest, findReceipt } from '../payments/request.js';
 import { activateDemo, demoOrder } from '../payments/demo.js';
 import { readQR } from './scan.js';
@@ -20,7 +21,7 @@ import { initLang, setLang, t } from '../i18n/index.js';
 export const S = {
   ready: false, view: 'start', startMode: 'choose', lang: null, busy: false, error: null, notice: null,
   hasVault: false, unlockedKey: null, balances: null, reserve: 5_000_000n, pool: null, history: null,
-  mnemonic: null, confirmIdx: [], form: {}, quote: null, confirm: null, result: null, horizon: DEFAULT_HORIZON,
+  sales: [], mnemonic: null, confirmIdx: [], form: {}, quote: null, confirm: null, result: null, horizon: DEFAULT_HORIZON,
 };
 let registry, network, wallet, pipeline, render = () => {};
 export const getRegistry = () => registry;
@@ -40,10 +41,15 @@ export async function init() {
   const config = await loadPublicConfig();
   registry = new AssetRegistry(config);
   wallet = createWallet({ onLock: () => { stopRequest();
-    Object.assign(S, { demo: false, form: {}, result: null, history: null, pool: null, lpEst: null, mnemonic: null, notice: null, view: 'start', startMode: 'choose', balances: null, quote: null, confirm: null, unlockedKey: null }); render(); } });
+    Object.assign(S, { sales: [], customer: null, demo: false, form: {}, result: null, history: null, pool: null, lpEst: null, mnemonic: null, notice: null, view: 'start', startMode: 'choose', balances: null, quote: null, confirm: null, unlockedKey: null }); render(); } });
   setupNetwork(S.horizon);
   S.hasVault = await wallet.exists();
   S.unlockedKey = null; S.storedKey = await wallet.getStoredPublicKey();
+  if (location.hash.startsWith('#checkout=')) {
+    const uri = new URLSearchParams(location.hash.slice(1)).get('checkout');
+    history.replaceState(null, '', location.pathname + location.search);
+    try { S.customer = parseRequest(uri, registry); } catch (e) { fail(e); }
+  }
   S.ready = true; render();
 }
 function setupNetwork(url) {
@@ -76,6 +82,7 @@ const form = () => S.form;
 let revision = 0;
 export function setField(name, value) {
   if (S.form[name] === value) return false;
+  if (name === 'amount') delete S.form.item;
   S.form[name] = value;
   revision++;
   const redraw = !!S.quote;
@@ -105,6 +112,7 @@ async function watch(request) {
     request.offline = false;
     if (hash) {
       request.hash = hash;
+      if (request.pos) S.sales.unshift({ hash, amount: request.amount, item: request.item, time: Date.now() });
       render();
       await refresh().catch(() => {});
       return;
@@ -132,6 +140,7 @@ async function setupDemo() {
   S.notice = null;
   const order = await demoOrder(network, registry, pk);
   await startTx(order.operations, { expiresAt: order.expiresAt });
+  if (S.confirm) S.confirm.setup = true;
 }
 
 
@@ -143,15 +152,23 @@ export const actions = {
     await setupDemo();
   }),
   retryDemo: () => guard(setupDemo),
+  coffee: ({ index }) => {
+    const item = menu[index];
+    S.form = { amount: item.price, item: item.name };
+    return actions.request();
+  },
   request: () => guard(async () => {
-    const { currency, amount } = form();
+    const pos = S.view === 'pos';
+    const currency = pos ? 'tPLN' : form().currency;
+    const amount = form().amount?.trim().replace(',', '.');
     const request = makeRequest(wallet.getPublicKey(), registry.get(currency), amount);
     await validateDestination(network, request.to, request.asset, amount);
     if (wallet.getPublicKey() !== request.to) return;
+    if (pos) Object.assign(request, { pos, item: form().item });
     S.request = request;
     watch(request);
   }),
-  stopRequest: () => { stopRequest(); S.notice = null; render(); },
+  stopRequest: () => { if (S.request?.pos) S.form = {}; stopRequest(); S.notice = null; render(); },
   copyRequest: () => guard(async () => {
     await navigator.clipboard.writeText(S.request.uri);
     S.notice = 'pay.copied';
@@ -258,12 +275,17 @@ export const actions = {
     if (Date.now() >= S.confirm.prepared.expiresAt) {
       S.confirm = null; S.quote = null; fail(new PaymentError('quote-expired')); render(); return;
     }
-    const prepared = S.confirm.prepared; S.confirm = { ...S.confirm, sending: true }; render();
+    const { prepared, setup } = S.confirm; S.confirm = { ...S.confirm, sending: true }; render();
     try {
       const result = await pipeline.confirmAndSend(prepared);
       if (!wallet.isUnlocked()) return;
       S.result = result; S.confirm = null;
       if (result.state === 'confirmed' && S.form.imported) S.form = {};
+      if (setup && result.state === 'confirmed') {
+        S.view = S.customer ? 'send' : 'pos';
+        S.form = S.customer ? { ...S.customer, imported: true, src: 'tUSD' } : {};
+        S.customer = null;
+      }
       await refresh().catch(() => {}); S.quote = null; S.lpEst = null;
       if (S.view === 'history') S.history = await loadHistory(network, wallet.getPublicKey(), registry).catch(() => S.history);
     } catch (e) { S.confirm = null; fail(e); }

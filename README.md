@@ -1,4 +1,6 @@
-# KajkoPay
+# KajkoPay · Cross-currency point of sale
+
+[Watch the 35-second walkthrough](docs/KajkoPay.mp4) · [Hackathon pitch](docs/PITCH.md)
 
 [Open the live Testnet demo](https://raphaellafar.github.io/KajkoPay/) · [Payment walkthrough](#try-a-cross-currency-payment)
 
@@ -13,14 +15,12 @@ Full specification: [README.pl.md](README.pl.md) (Polish).
 
 A merchant asks for **10 tPLN**. A customer pays in **tUSD**. Stellar converts and delivers the exact requested amount in one operation. Anyone with the two test assets can contribute to the public liquidity pool.
 
-Open [KajkoPay](https://raphaellafar.github.io/KajkoPay/) in two tabs. The public demo uses a standing XLM → tUSD offer on Stellar’s decentralized exchange and a shared tUSD → tPLN pool. Both routes require available liquidity. For local setup, see [Run](#run).
+1. Choose **Open demo register**. Review and sign the Testnet setup. Friendbot activates the wallet. Setup creates trustlines and trades XLM for 10 tUSD, then some tUSD for 10 tPLN.
+2. Tap **Cappuccino**. Keep the register open. Choose **Pay in a second tab** and **Start customer demo**. Review and sign setup for this independent wallet.
+3. Check the recipient and amount. Get a tUSD quote, review the spending limit and sign the payment. On another device you can instead use Send and import a QR image.
+4. Return to POS. Check the explorer link and choose **New order** to see session sales. Only matched orders observed while the register is open count. Locking clears sales. Closing a request stops polling but does not revoke the QR or prevent duplicate transfers.
 
-1. In each tab choose **Try interactive demo**. Friendbot activates a new in-memory account. Review and sign the setup transaction in each tab, one at a time. If prices move, retry with a fresh quote.
-2. Setup creates two trustlines, buys 10 tUSD with test XLM, then spends part of those dollars to buy 10 tPLN. The demo rejects quotes above 50 XLM or 5 tUSD respectively. These are demo limits, not market prices.
-3. In the merchant tab, select **Receive**, enter 10, choose tPLN and show the payment QR. Keep this screen open. Copy the request for a same-device demo.
-4. In the customer tab, select **Send** and choose a QR photo or paste the URI and open it. Check the recipient, choose tUSD, get a quote, review the maximum cost and sign.
-5. The merchant checks the last 50 operations every five seconds for the matching destination, asset, amount and unique memo. Open the transaction link to verify settlement. Closing the request stops monitoring. It does not revoke the URI.
-6. Try **Liquidity** to add or withdraw liquidity in the shared tPLN/tUSD pool.
+[Verified POS payment on 17 December 2026](https://horizon-testnet.stellar.org/transactions/8e2e9dd0bc7038f5cb183c6bfa1909d2881ba0405dff96a8e263316c00a8948e/operations) · 2.5195506 tUSD → exactly 10 tPLN in a two-tab Chromium test of the local build.
 
 Demo keys disappear on reload, exit or automatic lock (five minutes since key creation or last signature). Existing encrypted wallets are untouched. For persistent access, use **Create wallet** instead. Never use a real recovery phrase.
 

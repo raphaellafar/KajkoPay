@@ -1,3 +1,4 @@
+import { menu, salesTotal } from '../payments/pos.js';
 import { esc, short } from './dom.js';
 import { t, getLang, LANGS } from '../i18n/index.js';
 import { S, getRegistry, getPublicKey, qrSvg } from './controller.js';
@@ -24,8 +25,8 @@ export function render() {
   if (!S.ready) return '<p class="muted center">…</p>';
   const unlocked = !!S.unlockedKey;
   const registry = getRegistry();
-  const body = !unlocked ? startView() : ({ wallet: walletView, send: sendView, receive: receiveView, swap: swapView, liquidity: liquidityView, history: historyView, settings: settingsView }[S.view] ?? walletView)();
-  const nav = unlocked ? `<nav class="tabs">${['wallet', 'send', 'receive', 'swap', 'liquidity', 'history', 'settings'].map((v) =>
+  const body = !unlocked ? startView() : ({ pos: posView, wallet: walletView, send: sendView, receive: receiveView, swap: swapView, liquidity: liquidityView, history: historyView, settings: settingsView }[S.view] ?? walletView)();
+  const nav = unlocked ? `<nav class="tabs">${['wallet', 'pos', 'send', 'receive', 'swap', 'liquidity', 'history', 'settings'].map((v) =>
     `<button class="tab ${S.view === v ? 'on' : ''}" ${a('nav', `data-view="${v}"`)}>${esc(t(`nav.${v}`))}</button>`).join('')}</nav>` : '';
   return `<header class="top"><div class="brand">Kajko<b>Pay</b></div><div class="badge">${esc(t('testnet'))}</div>
     <div class="langs">${LANGS.map((l) => `<button class="lang ${getLang() === l ? 'on' : ''}" ${a('lang', `data-lang="${l}"`)}>${l.toUpperCase()}</button>`).join('')}</div></header>
@@ -40,7 +41,10 @@ export function render() {
 // ---------------------------------------------------------------- start
 function startView() {
   const m = S.startMode;
-  const demo = `<section class="card center"><h2>${esc(t('demo.title'))}</h2><p>${esc(t('demo.detail'))}</p>${btn(t('demo.start'), 'demo', 'primary')}</section>`;
+  const demo = `<section class="card hero"><div class="cafe">KAJKOPAY · STELLAR TESTNET</div>
+    <h1>${S.customer ? money(S.customer.amount)+' '+esc(S.customer.dst) : t('pos.pitch')}</h1>
+    ${S.customer ? `<p class="mono small">${esc(S.customer.to)}</p><p>${t('pos.verify')}</p>` : '<div class="flow">tUSD → ☕ → 10 tPLN</div>'}
+    <p>${esc(t('demo.detail'))}</p>${btn(t(S.customer ? 'pos.buyer' : 'pos.start'), 'demo', 'primary')}</section>`;
   if (S.hasVault && m === 'choose') {
     return `${demo}<section class="card"><h1>${esc(t('start.title'))}</h1><p class="muted">${esc(short(S.storedKey ?? ''))}</p>
       <form data-submit="unlock">${field('pw', t('start.password'), { type: 'password', ac: 'current-password' })}${btn(t('start.unlock'), 'unlock', 'primary')}</form>
@@ -123,17 +127,34 @@ function sendView() {
 }
 
 // ---------------------------------------------------------------- receive
+function posView() {
+  if (S.request) return receiveView();
+  return `<section class="card">
+    <div class="cafe">WARSAW COFFEE · POS</div>
+    <h1>${t('pos.pick')}</h1>
+    <div class="menu">${menu.map(({ name, price }, index) =>
+      `<button class="btn" ${a('coffee', 'data-index="'+index+'"')}>${name}<strong>${price} tPLN</strong></button>`).join('')}</div>
+    <form data-submit="request">
+      <label class="fld"><span>${t('tx.amount')} · tPLN</span><input inputmode="decimal" name="amount" placeholder="0.00" value="${esc(S.form.amount)}"></label>
+      ${btn(t('pay.create'), 'request', 'primary')}
+    </form></section>
+    <section class="card"><div class="sale"><b>${t('pos.sales')} (${S.sales.length})</b><strong>${salesTotal(S.sales)} tPLN</strong></div>
+    <p class="muted small">${t('pos.note')}</p>
+    ${S.sales.map(s => `<div class="sale"><a target="_blank" rel="noopener noreferrer" href="${esc(explorerTx(s.hash))}">${esc(s.item || t('pos.order'))} · ${new Date(s.time).toLocaleTimeString()}</a><b>${money(s.amount)} tPLN</b></div>`).join('')}</section>`;
+}
 function receiveView() {
   const pk = getPublicKey(); const b = S.balances;
   const ready = b?.active ? b.assets.map((x) => `<li>${esc(x.symbol)}: ${x.hasTrustline ? `✔ ${esc(t('receive.yes'))}` : `✖ ${esc(t('receive.no'))}`}</li>`).join('') : '';
   const r = S.request;
   if (r) return `<section class="card center">
+    ${r.pos ? `<div class="cafe">WARSAW COFFEE · ${esc(r.item || t('pos.order'))}</div>` : ''}
     <h1>${money(r.amount)} ${esc(getRegistry().symbolOf(r.asset))}</h1>
     ${r.hash ? `<div class="alert ok">${esc(t('pay.paid'))}</div><a target="_blank" rel="noopener noreferrer" href="${esc(explorerTx(r.hash))}">${esc(t('history.explorer'))}</a>`
       : `<div class="qr request">${qrSvg(r.uri)}</div>
          <p role="status">${esc(t(r.offline ? 'pay.offline' : 'pay.wait'))}</p>
+         ${r.pos && S.demo ? `<a class="btn primary checkout" target="_blank" rel="noopener noreferrer" href="#checkout=${encodeURIComponent(r.uri)}">${t('pos.pay')} ↗</a>` : ''}
          ${btn(t('pay.copy'), 'copyRequest', 'primary')}<details><summary>SEP-7</summary><p class="mono small">${esc(r.uri)}</p></details>`}
-    <p class="mono small">${esc(r.memo)}</p>${btn(t('tx.close'), 'stopRequest')}</section>`;
+    <p class="mono small">${esc(r.memo)}</p>${btn(t(r.pos && r.hash ? 'pos.next' : 'tx.close'), 'stopRequest')}</section>`;
   S.form.currency ??= b?.assets.find(x => x.authorized)?.symbol ?? 'XLM';
   return `${b?.active ? `<section class="card"><h1>${esc(t('pay.title'))}</h1><form data-submit="request">
     <div class="row2">${field('amount', t('tx.amount'), { ph: '100' })}${select('currency', t('tx.asset'), S.form.currency)}</div>

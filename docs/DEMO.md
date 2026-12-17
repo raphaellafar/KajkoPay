@@ -6,10 +6,14 @@
 
 ## Szybkie demo w dwóch kartach
 
-1. Otwórz [publiczną aplikację](https://raphaellafar.github.io/KajkoPay/) w dwóch kartach. W każdej kolejno wybierz **Wypróbuj demo**, sprawdź warunki wymiany i podpisz transakcję. Friendbot zasila konto w XLM. Aplikacja tworzy dwie linie zaufania, kupuje 10 tUSD, po czym część tej kwoty wymienia na 10 tPLN.
-2. W pierwszej karcie wybierz **Odbierz**, wpisz 10 tPLN i pokaż kod QR. Skopiuj żądanie. Pozostaw ekran otwarty.
-3. W drugiej karcie wybierz **Wyślij**, wklej URI lub wczytaj zdjęcie kodu. Sprawdź adres, wybierz tUSD, pobierz wycenę i potwierdź płatność.
+1. Wybierz **Otwórz kasę demo**. Sprawdź i podpisz konfigurację konta testowego. Po potwierdzeniu zamknij okno wyniku.
+2. Wybierz **Cappuccino** i **Zapłać w drugiej karcie**. Zostaw kasę otwartą. W nowej karcie wybierz **Otwórz demo klienta** i zatwierdź konfigurację drugiego portfela.
+3. Zweryfikuj odbiorcę i kwotę 10 tPLN. Pobierz wycenę w tUSD, sprawdź maksymalny koszt i podpisz płatność.
 4. W pierwszej karcie sprawdź potwierdzenie i link do eksploratora. Aplikacja porównuje odbiorcę, kwotę, aktywo i identyfikator memo wśród ostatnich 50 operacji. Zamknięcie ekranu wyłącza sprawdzanie, ale nie unieważnia kodu QR.
+
+5. Wybierz **Nowe zamówienie**. Podsumowanie obejmuje tylko płatności wykryte przez otwartą kasę do blokady portfela. Ponowne opłacenie tego samego QR nadal jest możliwe.
+
+[Film z testu kasy](KajkoPay.mp4) · [Płatność z 17 grudnia 2026](https://stellar.expert/explorer/testnet/tx/8e2e9dd0bc7038f5cb183c6bfa1909d2881ba0405dff96a8e263316c00a8948e)
 
 Po odświeżeniu strony, wyjściu z demo lub automatycznej blokadzie tracisz dostęp do tymczasowego konta. Aby uruchomić aplikację lokalnie, wykonaj `npm ci && npm run dev`.
 
