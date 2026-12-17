@@ -12,11 +12,17 @@ describe('SEP-0005', () => {
     const kp = await keypairFromMnemonic('bench hurt jump file august wise shallow faculty impulse spring exact slush thunder author capable act festival slice deposit sauce coconut afford frown better');
     expect(kp.publicKey()).toBe('GC3MMSXBWHL6CPOAVERSJITX7BH76YU252WGLUOM5CJX3E7UCYZBTPJQ');
   });
-  it('generates valid 24 words; rejects bad checksum', async () => {
+  it('generates a valid 24-word mnemonic', () => {
     const m = generateMnemonic24();
     expect(m.split(' ')).toHaveLength(24);
     expect(isValidMnemonic(m)).toBe(true);
-    expect(isValidMnemonic(m.split(' ').reverse().join(' '))).toBe(false);
-    await expect(keypairFromMnemonic('abandon '.repeat(24).trim())).rejects.toThrow();
+  });
+  it('rejects a 24-word mnemonic with an invalid checksum', async () => {
+    // For 256 zero bits, the final BIP-39 word must be "art".
+    const prefix = 'abandon '.repeat(23);
+    expect(isValidMnemonic(prefix + 'art')).toBe(true);
+    const invalid = prefix + 'abandon';
+    expect(isValidMnemonic(invalid)).toBe(false);
+    await expect(keypairFromMnemonic(invalid)).rejects.toThrow('Invalid mnemonic');
   });
 });
