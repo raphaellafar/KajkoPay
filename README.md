@@ -1,6 +1,6 @@
 # KajkoPay · Cross-currency point of sale
 
-[Watch the 45-second walkthrough](docs/KajkoPay.mp4) · [Hackathon pitch](docs/PITCH.md)
+[Watch the 60-second walkthrough with English narration](docs/KajkoPay.mp4) · [English captions](docs/KajkoPay.en.srt) · [Hackathon pitch](docs/PITCH.md)
 
 [Open the live Testnet demo](https://raphaellafar.github.io/KajkoPay/) · [Payment walkthrough](#try-a-cross-currency-payment)
 

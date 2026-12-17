@@ -1,0 +1,61 @@
+1
+00:00:00,120 --> 00:00:04,527
+A cappuccino in Warsaw costs ten złoty.
+You have dollars.
+
+2
+00:00:05,320 --> 00:00:08,783
+With KajkoPay, the cashier just taps
+Cappuccino.
+
+3
+00:00:10,450 --> 00:00:13,209
+You scan a QR code created for your order.
+
+4
+00:00:15,270 --> 00:00:18,740
+Choose dollars and check the maximum cost
+before you sign.
+
+5
+00:00:20,350 --> 00:00:24,115
+Stellar handles the exchange and the
+payment in one operation.
+
+6
+00:00:25,220 --> 00:00:29,417
+The café gets exactly ten złoty. You pay
+less than the limit.
+
+7
+00:00:30,180 --> 00:00:34,573
+What if you have euros instead? Same
+coffee, same price.
+
+8
+00:00:35,350 --> 00:00:37,250
+Even without a direct market,
+
+9
+00:00:37,250 --> 00:00:40,874
+Stellar finds a route through lumens and
+dollars to reach złoty.
+
+10
+00:00:42,220 --> 00:00:46,035
+Want to leave a tip? A sponsor covers the
+network fees.
+
+11
+00:00:47,350 --> 00:00:50,494
+Use a passkey to send one lumen from a
+smart account.
+
+12
+00:00:52,320 --> 00:00:55,521
+The cashier can verify the sale in Stellar
+Explorer.
+
+13
+00:00:57,240 --> 00:00:59,602
+KajkoPay. Built on Stellar.
