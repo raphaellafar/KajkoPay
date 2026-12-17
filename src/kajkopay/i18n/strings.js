@@ -36,12 +36,14 @@ export const STRINGS = {
 };
 
 STRINGS.en.demo = {
+  choose: 'Choose your currency. Review and sign the temporary wallet setup to buy 10 units with test XLM and exchange part for 10 tPLN.',
   title: 'Pay in your currency. Receive in mine.',
   detail: 'Start a temporary Testnet wallet with Friendbot. Review and sign once to get tUSD and tPLN with test XLM.',
   start: 'Try interactive demo', funding: 'Activating your account and checking prices…',
   temp: 'Demo · Access ends on reload, exit or automatic lock.', exit: 'Exit demo', retry: 'Retry setup',
 };
 STRINGS.pl.demo = {
+  choose: 'Wybierz walutę. Sprawdź i podpisz konfigurację tymczasowego portfela. Za testowe XLM kupisz 10 jednostek wybranej waluty, a część wymienisz na 10 tPLN.',
   title: 'Ty płacisz w swojej walucie. Ja otrzymuję w swojej.',
   detail: 'Friendbot zasili tymczasowy portfel na Testnecie. Sprawdź i podpisz jedną transakcję, aby wymienić testowe XLM na tUSD i tPLN.',
   start: 'Wypróbuj demo', funding: 'Aktywuję konto i sprawdzam kursy…',

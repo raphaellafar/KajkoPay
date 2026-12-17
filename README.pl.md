@@ -1,5 +1,7 @@
 # KajkoPay — koncepcja projektu i specyfikacja architektoniczna MVP
 
+Aktualne [demo kasy](docs/DEMO.md) rozszerza poniższy projekt MVP o tEUR, terminal POS i opcjonalne napiwki przez WebAuthn na koncie kontraktowym.
+
 **Wersja:** 0.4<br>
 **Data:** 16 grudnia 2026 r.  
 **Projekt:** KajkoPay<br>
@@ -105,7 +107,7 @@ Szczegóły implementacyjne ujęte dalej jako **robocze** można doprecyzować p
 ### Poza hackathonem — nie są zależnościami MVP
 
 - **Fee Bump i sponsorowane rezerwy** (w tym automatyczna usługa sponsora).
-- EUR/tEUR, prawdziwe aktywa PLN, EUR, USD; realne wpłaty i wypłaty bankowe, BLIK, karty.
+- Prawdziwe aktywa PLN, EUR, USD; realne wpłaty i wypłaty bankowe, BLIK, karty.
 - Mainnet, komercyjna emisja, KYC, integracje z anchorami, audyt produkcyjny.
 - Własne smart kontrakty, mosty między łańcuchami, lending, staking czy własny token KajkoPay.
 - Zaawansowane narzędzia traderskie i zarządzanie zleceniami SDEX w UI.

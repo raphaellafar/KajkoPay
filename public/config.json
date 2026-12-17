@@ -15,6 +15,11 @@
       "type": "credit",
       "code": "tUSD",
       "issuer": "GBHAYLQDLIV5NKIK5HAXAW3YL6H3QN7G2SDWLFGX7FEJV4QG4YPXJHBO"
+    },
+    {
+      "type": "credit",
+      "code": "tEUR",
+      "issuer": "GBHAYLQDLIV5NKIK5HAXAW3YL6H3QN7G2SDWLFGX7FEJV4QG4YPXJHBO"
     }
   ],
   "pools": [

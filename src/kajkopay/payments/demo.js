@@ -17,15 +17,15 @@ export async function activateDemo(network, address) {
 }
 
 // One atomic setup. Both trustlines exist by the time the payments execute.
-export async function demoOrder(network, registry, address) {
-  const usd = registry.get('tUSD'), pln = registry.get('tPLN');
-  const quotes = await Promise.all([registry.get('XLM'), usd].map((source, i) =>
-    getQuote({ network, source, destination: i ? pln : usd, amount: '10', mode: 'strictReceive' })));
+export async function demoOrder(network, registry, address, currency = 'tUSD') {
+  const funding = registry.get(currency), pln = registry.get('tPLN');
+  const quotes = await Promise.all([registry.get('XLM'), funding].map((source, i) =>
+    getQuote({ network, source, destination: i ? pln : funding, amount: '10', mode: 'strictReceive' })));
   if (toStroops(quotes[0].sendMax) > toStroops('50') || toStroops(quotes[1].sendMax) > toStroops('5'))
     throw new PaymentError('demo-price');
   const payments = quotes.map(q => Operation.pathPaymentStrictReceive({
     destination: address, sendAsset: q.source, destAsset: q.destination,
     sendMax: q.sendMax, destAmount: q.destAmount, path: q.path,
   }));
-  return { operations: [...createTrustlineOps([usd, pln]), ...payments], expiresAt: Math.min(...quotes.map(q => q.expiresAt)) };
+  return { operations: [...createTrustlineOps([funding, pln]), ...payments], expiresAt: Math.min(...quotes.map(q => q.expiresAt)) };
 }

@@ -44,7 +44,10 @@ function startView() {
   const demo = `<section class="card hero"><div class="cafe">KAJKOPAY · STELLAR TESTNET</div>
     <h1>${S.customer ? money(S.customer.amount)+' '+esc(S.customer.dst) : t('pos.pitch')}</h1>
     ${S.customer ? `<p class="mono small">${esc(S.customer.to)}</p><p>${t('pos.verify')}</p>` : '<div class="flow">tUSD → ☕ → 10 tPLN</div>'}
-    <p>${esc(t('demo.detail'))}</p>${btn(t(S.customer ? 'pos.buyer' : 'pos.start'), 'demo', 'primary')}</section>`;
+    <p>${esc(t(S.customer ? 'demo.choose' : 'demo.detail'))}</p>
+    ${S.customer ? ['tUSD', 'tEUR'].filter(code => getRegistry().get(code)).map(code =>
+      btn(t('pos.buyer') + ' · ' + code, 'demo', 'primary', 'data-currency="' + code + '"')).join('')
+      : btn(t('pos.start'), 'demo', 'primary')}</section>`;
   if (S.hasVault && m === 'choose') {
     return `${demo}<section class="card"><h1>${esc(t('start.title'))}</h1><p class="muted">${esc(short(S.storedKey ?? ''))}</p>
       <form data-submit="unlock">${field('pw', t('start.password'), { type: 'password', ac: 'current-password' })}${btn(t('start.unlock'), 'unlock', 'primary')}</form>

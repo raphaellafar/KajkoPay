@@ -139,16 +139,17 @@ async function setupDemo() {
   await refresh();
   if (pk !== wallet.getPublicKey()) return;
   S.notice = null;
-  const order = await demoOrder(network, registry, pk);
+  const order = await demoOrder(network, registry, pk, S.demoCurrency);
   await startTx(order.operations, { expiresAt: order.expiresAt });
   if (S.confirm) S.confirm.setup = true;
 }
 
 
 export const actions = {
-  demo: () => guard(async () => {
+  demo: ({ currency } = {}) => guard(async () => {
     if (wallet.isUnlocked()) return;
     S.unlockedKey = await wallet.startDemo();
+    S.demoCurrency = S.customer && currency === 'tEUR' ? 'tEUR' : 'tUSD';
     S.demo = true; S.view = 'wallet'; S.form = {};
     await setupDemo();
   }),
@@ -289,7 +290,7 @@ export const actions = {
       }
       if (setup && result.state === 'confirmed') {
         S.view = S.customer ? 'send' : 'pos';
-        S.form = S.customer ? { ...S.customer, imported: true, src: 'tUSD' } : {};
+        S.form = S.customer ? { ...S.customer, imported: true, src: S.demoCurrency } : {};
         S.customer = null;
       }
       await refresh().catch(() => {}); S.quote = null; S.lpEst = null;

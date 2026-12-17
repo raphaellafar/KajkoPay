@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { Account, Keypair } from '@stellar/stellar-sdk';
+import { Account, Keypair, Operation } from '@stellar/stellar-sdk';
 import config from '../public/config.json';
 import { AssetRegistry } from '../src/kajkopay/assets/registry.js';
 import { makeRequest, parseRequest, findReceipt } from '../src/kajkopay/payments/request.js';
@@ -13,7 +13,7 @@ const to = Keypair.random().publicKey();
 const pln = registry.get('tPLN');
 const request = makeRequest(to, pln, '10.00');
 
-test.each(['XLM', 'tPLN', 'tUSD'])('request round-trip %s', dst => {
+test.each(['XLM', 'tPLN', 'tUSD', 'tEUR'])('request round-trip %s', dst => {
   const r = makeRequest(to, registry.get(dst), '10.00');
   expect(parseRequest(r.uri, registry)).toEqual({ to, dst, amount: '10', memo: r.memo });
 });
@@ -63,4 +63,22 @@ test('edits invalidate quotes and send cannot inherit strict send from swap', ()
   setField('amount', '100');
   expect(S.quote).toBeNull();
   expect(() => checkedQuote(f, q, registry, 'swap')).toThrow('quote-expired');
+});
+
+test('euro setup buys tEUR and delivers tPLN through XLM and tUSD', async () => {
+  const calls = [];
+  const network = {
+    getPathsReceive: async ([source], destination) => {
+      calls.push([source.getCode(), destination.getCode()]);
+      const path = source.isNative() ? [] : [
+        { asset_type: 'native' },
+        { asset_code: 'tUSD', asset_issuer: registry.get('tUSD').getIssuer() },
+      ];
+      return [{ source_amount: '2.5', destination_amount: '10', path }];
+    },
+  };
+  const order = await demoOrder(network, registry, to, 'tEUR');
+  expect(calls).toEqual([['XLM', 'tEUR'], ['tEUR', 'tPLN']]);
+  expect(order.operations).toHaveLength(4);
+  expect(Operation.fromXDRObject(order.operations[3]).path).toHaveLength(2);
 });

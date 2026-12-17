@@ -10,6 +10,8 @@ KajkoPay turns a browser into a point of sale. The cashier taps Cappuccino and s
 
 In our Testnet run, the customer spent 2.5230033 tUSD plus the XLM network fee. The register received exactly 10 tPLN. The cashier could match the sale by its unique memo even when two coffees had the same price.
 
+A second visitor [paid in tEUR](https://stellar.expert/explorer/testnet/tx/5979d5bc67034ed773774ea5432975c4253b033b04fd305ef05997cec8db5fb9). Stellar routed through XLM and tUSD to deliver the same 10 tPLN without a direct euro-to-zloty pool.
+
 ## A passkey for the tip
 
 After checkout the visitor can tip the same merchant using a WebAuthn passkey. An ephemeral fee payer deploys and funds a Soroban smart account with one test XLM. The visitor signs the tip without managing a second seed phrase. [Verify the tip](https://stellar.expert/explorer/testnet/tx/c6556971d94c0c665d69af7f0e17e7a196880a0e145467f6edc67a5bed2cf589).

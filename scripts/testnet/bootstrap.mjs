@@ -85,6 +85,7 @@ async function init() {
     { type: 'native', symbol: 'XLM' },
     { type: 'credit', code: 'tPLN', issuer: PLN.getIssuer() },
     { type: 'credit', code: 'tUSD', issuer: USD.getIssuer() },
+    { type: 'credit', code: 'tEUR', issuer: USD.getIssuer() },
   ];
   fs.writeFileSync(CONFIG, `${JSON.stringify(cfg, null, 2)}\n`);
   log(`wrote ${path.relative(root, CONFIG)} (public addresses only)`);
@@ -160,6 +161,21 @@ async function demoOffer() {
   })]);
 }
 
+// A separate two-sided test market. The shared issuer needs no trustline for its own tEUR.
+async function euroMarket() {
+  const eur = flag('eur'), xlm = flag('xlm');
+  if (!amountOk(eur) || !amountOk(xlm)) die('euro-market requires --eur N --xlm N');
+  const issuer = kp(loadState().issuerUSD);
+  const asset = new Asset('tEUR', issuer.publicKey());
+  const offers = await server.offers().forAccount(issuer.publicKey()).limit(200).call();
+  if (offers.records.some(o => [o.selling, o.buying].some(a => a.asset_code === 'tEUR')))
+    die('existing tEUR offers, check outstanding balances');
+  await send(issuer, [
+    Operation.manageSellOffer({ selling: asset, buying: Asset.native(), amount: eur, price: '0.5', offerId: '0' }),
+    Operation.manageSellOffer({ selling: Asset.native(), buying: asset, amount: xlm, price: '2.1', offerId: '0' }),
+  ]);
+}
+
 async function status() {
   const st = loadState(); const { PLN, USD } = assets(st);
   const acc = await server.loadAccount(kp(st.distributor).publicKey()).catch(() => null);
@@ -169,6 +185,6 @@ async function status() {
 }
 
 const cmd = process.argv[2];
-const cmds = { init, mint, fund, pool, 'demo-offer': demoOffer, 'demo-pool': () => pool(true), status };
+const cmds = { 'euro-market': euroMarket, init, mint, fund, pool, 'demo-offer': demoOffer, 'demo-pool': () => pool(true), status };
 if (!cmds[cmd]) die(`usage: ${Object.keys(cmds).join(' | ')}`);
 cmds[cmd]().catch((e) => die(e?.response?.data?.extras?.result_codes ? JSON.stringify(e.response.data.extras.result_codes) : e.message));

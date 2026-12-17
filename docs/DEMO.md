@@ -7,8 +7,8 @@
 ## Szybkie demo w dwóch kartach
 
 1. Wybierz **Otwórz kasę demo**. Sprawdź i podpisz konfigurację konta testowego. Po potwierdzeniu zamknij okno wyniku.
-2. Wybierz **Cappuccino** i **Zapłać w drugiej karcie**. Zostaw kasę otwartą. W nowej karcie wybierz **Otwórz demo klienta** i zatwierdź konfigurację drugiego portfela.
-3. Zweryfikuj odbiorcę i kwotę 10 tPLN. Pobierz wycenę w tUSD, sprawdź maksymalny koszt i podpisz płatność.
+2. Wybierz **Cappuccino** i **Zapłać w drugiej karcie**. Zostaw kasę otwartą. W nowej karcie wybierz **Otwórz demo klienta · tUSD** lub **Otwórz demo klienta · tEUR** i zatwierdź konfigurację drugiego portfela.
+3. Zweryfikuj odbiorcę i kwotę 10 tPLN. Pobierz wycenę w wybranej walucie, sprawdź maksymalny koszt i podpisz płatność.
 4. W pierwszej karcie sprawdź potwierdzenie i link do eksploratora. Aplikacja porównuje odbiorcę, kwotę, aktywo i identyfikator memo wśród ostatnich 50 operacji. Zamknięcie ekranu wyłącza sprawdzanie, ale nie unieważnia kodu QR.
 
 5. Wybierz **Nowe zamówienie**. Podsumowanie obejmuje tylko płatności wykryte przez otwartą kasę do blokady portfela. Ponowne opłacenie tego samego QR nadal jest możliwe.
@@ -31,7 +31,7 @@ Kwota w tUSD zależy od aktualnego kursu. Powyższy wynik dotyczy jednej transak
 
 ## Przygotowanie rynku przez operatora
 
-Po resecie Testnetu wykonaj kolejno `init`, `mint`, `pool` i `demo-offer` według [instrukcji w README](../README.md#testnet-bootstrap-operator-local-only). Starsze transakcje mogą po resecie zniknąć z eksploratora.
+Po resecie Testnetu wykonaj kolejno `init`, `mint`, `pool` oraz `demo-offer` i `euro-market` według [instrukcji w README](../README.md#testnet-bootstrap-operator-local-only). Starsze transakcje mogą po resecie zniknąć z eksploratora.
 
 - **XLM → tUSD** obsługuje [oferta SDEX](https://stellar.expert/explorer/testnet/tx/87d8ab5384a9b7b80adf867901cf2bfe18c1a66ff4897a267b6ffdcb876c0468) na początkowe 4000 tUSD po 0,4 testowego XLM za sztukę. Przed pokazem sprawdź, czy oferta nadal ma środki. Osobna pula XLM/tUSD nie jest wymagana.
 - **tUSD → tPLN** korzysta z publicznego rynku Stellar. Podczas testu płatności QR wymianę wykonała pula tPLN/tUSD.
@@ -70,6 +70,8 @@ Sprawdzono localStorage, sessionStorage, cookies, IndexedDB, nazwy plików w cac
 sieciowe (URL, treść, nagłówki) pod kątem frazy (pełnej i par kolejnych słów), klucza prywatnego i haseł: **0 trafień na 27 wzorców**.
 Żądania szły wyłącznie do hosta aplikacji, `horizon-testnet.stellar.org` i `friendbot.stellar.org`.
 W IndexedDB jest tylko zaszyfrowany kontener (`version, kdf, iterations, cipher, publicKey, salt, iv, ciphertext`).
+
+[Drugi wariant płatności](https://stellar.expert/explorer/testnet/tx/5979d5bc67034ed773774ea5432975c4253b033b04fd305ef05997cec8db5fb9) · 2,1222292 tEUR → XLM → tUSD → 10 tPLN. Kursy demonstracyjne nie są kursami rynkowymi.
 
 ## Opcjonalny napiwek przez passkey
 
